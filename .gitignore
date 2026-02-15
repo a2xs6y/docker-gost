@@ -1,0 +1,10 @@
+# ignore everything
+*
+
+# except
+!.gitignore
+!docker-compose.yml
+!.env.example
+!README.md
+!config
+!config/gost.yml

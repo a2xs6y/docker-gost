@@ -1,0 +1,16 @@
+networks:
+  gostnet:
+    driver: bridge
+
+services:
+  gost:
+    image: "${GOST_IMAGE}"
+    container_name: gost
+    restart: unless-stopped
+    volumes:
+      - ./config/gost.yml:/etc/gost/gost.yml
+    ports:
+      - "${GOST_BIND_ADDRESS}:${GOST_HTTP_PROXY_PORT}:8080"
+      - "${GOST_BIND_ADDRESS}:${GOST_SOCKS5_PROXY_PORT}:1080"
+    networks:
+      - gostnet
