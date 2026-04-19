@@ -11,3 +11,15 @@ services:
     type: socks5
   listener:
     type: tcp
+
+# example # socks5 with auth
+# services:
+# - name: service-0
+#   addr: ":1080"
+#   handler:
+#     type: socks5
+#     auth:
+#       username: myusername
+#       password: mysecurepass
+#   listener:
+#     type: tcp
